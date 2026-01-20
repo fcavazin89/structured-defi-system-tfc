@@ -1,0 +1,18 @@
+{
+  "name": "structured-defi-contracts",
+  "version": "1.0.0",
+  "description": "Smart contracts for Structured DeFi System",
+  "scripts": {
+    "test": "hardhat test",
+    "compile": "hardhat compile"
+  },
+  "dependencies": {
+    "@erc3643org/erc-3643": "^4.1.3",
+    "@openzeppelin/contracts": "^5.4.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "dotenv": "^16.3.1",
+    "hardhat": "^2.19.0"
+  }
+}

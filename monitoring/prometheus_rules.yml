@@ -1,0 +1,54 @@
+groups:
+  - name: defi_rules
+    rules:
+      # Alert when total staked amount drops significantly
+      - alert: SignificantStakeDrop
+        expr: (changes(total_staked[1h]) / ignoring(alertstate) (total_staked offset 1h)) * 100 < -20
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Significant stake drop detected"
+          description: "Total staked amount has dropped more than 20% in the last hour"
+
+      # Alert when staking activity is unusually high
+      - alert: HighStakingActivity
+        expr: rate(staking_events_total[5m]) > 50
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High staking activity detected"
+          description: "More than 50 staking events in the last 5 minutes"
+
+      # Alert when withdrawal activity is unusually high
+      - alert: HighWithdrawalActivity
+        expr: rate(withdrawal_events_total[5m]) > 30
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High withdrawal activity detected"
+          description: "More than 30 withdrawal events in the last 5 minutes"
+
+      # Alert when rewards claimed are unusually high
+      - alert: HighRewardsClaimed
+        expr: rate(rewards_claimed_total[5m]) > 1000000  # 1M tokens
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High rewards claimed detected"
+          description: "More than 1,000,000 tokens claimed in rewards in the last 5 minutes"
+
+      # Track total value locked
+      - record: total_value_locked
+        expr: total_staked * token_price
+
+      # Track 24h staking volume
+      - record: staking_volume_24h
+        expr: sum(increase(staking_amount_total[24h]))
+
+      # Track 24h withdrawal volume
+      - record: withdrawal_volume_24h
+        expr: sum(increase(withdrawal_amount_total[24h]))

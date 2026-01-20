@@ -1,0 +1,25 @@
+global:
+  smtp_smarthost: 'localhost:25'
+  smtp_from: 'alertmanager@structured-defi-system.com'
+  smtp_auth_username: 'alertmanager'
+  smtp_auth_password: 'password'
+
+route:
+  group_by: ['alertname', 'cluster', 'service']
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 12h
+  receiver: 'defi-team'
+
+receivers:
+  - name: 'defi-team'
+    email_configs:
+      - to: 'defi-team@structured-defi-system.com'
+        send_resolved: true
+
+inhibit_rules:
+  - source_match:
+      severity: 'critical'
+    target_match:
+      severity: 'warning'
+    equal: ['alertname', 'cluster', 'service']

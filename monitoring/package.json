@@ -1,0 +1,15 @@
+{
+  "name": "defi-monitoring-test",
+  "version": "1.0.0",
+  "description": "Test script for DeFi monitoring setup",
+  "main": "test-monitoring.js",
+  "scripts": {
+    "start": "node test-monitoring.js",
+    "test": "node test-monitoring.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "prom-client": "^15.1.2",
+    "ethers": "^6.8.1"
+  }
+}
